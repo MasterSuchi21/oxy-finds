@@ -93,7 +93,10 @@ export async function seedFromJsonl(jsonlPath = JSONL_PATH): Promise<{
       continue;
     }
 
-    const images = (rec.images ?? []).filter((u) => typeof u === 'string');
+    const images = (rec.images ?? []).filter(
+      (u): u is string =>
+        typeof u === 'string' && !/^https?:\/\/(?:www\.)?repgalaxy\.com\//i.test(u),
+    );
     const brand = inferBrand(rec.title);
     const category = inferCategory(rec.title);
 

@@ -5,6 +5,19 @@ import { buildAffiliateUrl } from '../lib/affiliate.js';
 export const productsRouter = Router();
 
 const MAX_LIMIT = 60;
+const UNAVAILABLE_IMAGE_URL = /^https?:\/\/(?:www\.)?repgalaxy\.com\//i;
+
+function isUnavailableImage(url: string): boolean {
+  return UNAVAILABLE_IMAGE_URL.test(url);
+}
+
+function sanitizeProductImages<T extends { image: string | null; images: string[] }>(product: T): T {
+  const images = product.images.filter((url) => !isUnavailableImage(url));
+  const image =
+    product.image && !isUnavailableImage(product.image) ? product.image : images[0] ?? null;
+
+  return { ...product, image, images };
+}
 
 function parsePaging(query: Record<string, unknown>) {
   const page = Math.max(1, Number(query.page) || 1);
@@ -50,7 +63,10 @@ productsRouter.get('/', async (req, res, next) => {
       filter.price = price;
     }
 
-    if (req.query.featured === 'true') filter.featured = true;
+    if (req.query.featured === 'true') {
+      filter.featured = true;
+      filter.image = { $nin: [null, ''], $not: UNAVAILABLE_IMAGE_URL };
+    }
 
     const sortKey = typeof req.query.sort === 'string' ? req.query.sort : 'newest';
     const sort = SORTS[sortKey] ?? SORTS.newest;
@@ -61,7 +77,7 @@ productsRouter.get('/', async (req, res, next) => {
     ]);
 
     res.json({
-      items,
+      items: items.map(sanitizeProductImages),
       page,
       limit,
       total,
@@ -125,7 +141,10 @@ productsRouter.get('/:slug', async (req, res, next) => {
       .limit(8)
       .lean();
 
-    res.json({ product, related });
+    res.json({
+      product: sanitizeProductImages(product),
+      related: related.map(sanitizeProductImages),
+    });
   } catch (err) {
     next(err);
   }
