@@ -96,7 +96,7 @@ export function HowToPage() {
       />
       <ReadingProgressBar />
 
-      <div className="mx-auto max-w-[1200px] px-6 py-12 pb-20">
+      <div className="how-to-page animate-fade-up mx-auto max-w-[1200px] px-6 py-12 pb-20">
         {/* ---------------------------------------------------------------- */}
         {/* Masthead                                                          */}
         {/* ---------------------------------------------------------------- */}

@@ -40,9 +40,12 @@
 @layer components {
   .page-mesh {
     background-image:
-      radial-gradient(ellipse 80% 55% at 50% -15%, rgba(34, 211, 238, 0.09), transparent 55%),
-      radial-gradient(ellipse 50% 40% at 100% 0%, rgba(99, 102, 241, 0.07), transparent 50%),
-      radial-gradient(ellipse 40% 35% at 0% 80%, rgba(34, 211, 238, 0.05), transparent 50%);
+      radial-gradient(ellipse 70% 45% at 50% -10%, rgba(34, 211, 238, 0.12), transparent 60%),
+      radial-gradient(ellipse 45% 35% at 100% 10%, rgba(99, 102, 241, 0.1), transparent 55%),
+      radial-gradient(ellipse 40% 35% at 0% 75%, rgba(34, 211, 238, 0.06), transparent 55%),
+      linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+    background-size: auto, auto, auto, 48px 48px, 48px 48px;
   }
 
   .text-brand-gradient {
@@ -72,7 +75,21 @@
     border-color: rgba(34, 211, 238, 0.22);
     background: rgba(22, 26, 36, 0.85);
     box-shadow: 0 8px 32px rgba(34, 211, 238, 0.08);
-    transform: translateY(-2px);
+    transform: translateY(-4px);
+  }
+
+  .product-image-frame {
+    background-image:
+      radial-gradient(ellipse at 50% 45%, rgba(34, 211, 238, 0.08), transparent 65%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 55%);
+  }
+
+  .product-image-frame img {
+    transition: transform 450ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .card-hover:hover .product-image-frame img {
+    transform: scale(1.055);
   }
 
   .card-glow {
@@ -84,8 +101,15 @@
     content: '';
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     background: radial-gradient(ellipse 60% 50% at 100% 0%, rgba(34, 211, 238, 0.07), transparent 60%);
     pointer-events: none;
+  }
+
+  .catalog-header {
+    background:
+      radial-gradient(ellipse 50% 100% at 100% 0%, rgba(99, 102, 241, 0.08), transparent 70%),
+      rgba(18, 21, 28, 0.72);
   }
 
   .eyebrow {
@@ -262,10 +286,137 @@
     padding: 0.5rem 0 1rem;
   }
 
+  .showcase-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(ellipse 70% 80% at 50% 0%, rgba(34, 211, 238, 0.13), transparent 70%),
+      radial-gradient(ellipse 45% 65% at 90% 30%, rgba(99, 102, 241, 0.12), transparent 70%),
+      linear-gradient(145deg, rgba(18, 21, 28, 0.94), rgba(11, 13, 18, 0.86));
+    box-shadow:
+      0 24px 80px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    padding: clamp(2.5rem, 7vw, 5rem) 1.25rem clamp(2.25rem, 6vw, 4rem);
+  }
+
+  .showcase-hero::before {
+    position: absolute;
+    z-index: -1;
+    top: -12rem;
+    left: calc(50% - 13rem);
+    width: 26rem;
+    height: 26rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.2), rgba(99, 102, 241, 0.08) 42%, transparent 70%);
+    filter: blur(12px);
+    content: '';
+    animation: hero-orbit 12s ease-in-out infinite alternate;
+  }
+
+  .showcase-hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+    content: '';
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+    opacity: 0.16;
+    pointer-events: none;
+  }
+
+  .showcase-hero-content {
+    position: relative;
+  }
+
+  .showcase-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    border-radius: 9999px;
+    background: rgba(11, 13, 18, 0.48);
+    padding: 0.45rem 0.8rem;
+    color: #b6c4d5;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .showcase-kicker-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: #22d3ee;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.8);
+  }
+
+  .showcase-title {
+    margin-top: 1.35rem;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.065em;
+    line-height: 1.04;
+    color: #f0f4f8;
+  }
+
+  .showcase-description {
+    margin: 1rem auto 0;
+    max-width: 34rem;
+    color: #a7b3c5;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    line-height: 1.7;
+  }
+
+  .showcase-promo {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    background: rgba(11, 13, 18, 0.6);
+    padding: 0.55rem 0.8rem;
+  }
+
+  .showcase-promo-label {
+    color: #94a3b8;
+    font-size: 0.72rem;
+  }
+
+  .showcase-promo-code {
+    border: 1px dashed rgba(34, 211, 238, 0.4);
+    border-radius: 0.35rem;
+    padding: 0.25rem 0.5rem;
+    color: #f0f4f8;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .showcase-promo-off {
+    color: #22d3ee;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .showcase-section-heading {
+    margin-top: clamp(3rem, 7vw, 4.5rem);
+  }
+
   .showcase-frame {
     border-radius: 1rem;
-    border: 1px solid rgba(34, 211, 238, 0.35);
-    background: linear-gradient(180deg, rgba(34, 211, 238, 0.06) 0%, rgba(99, 102, 241, 0.04) 100%);
+    border: 1px solid rgba(34, 211, 238, 0.24);
+    background:
+      radial-gradient(ellipse 70% 80% at 50% 0%, rgba(34, 211, 238, 0.065), transparent 72%),
+      linear-gradient(180deg, rgba(18, 21, 28, 0.82), rgba(11, 13, 18, 0.86));
     box-shadow:
       0 0 0 1px rgba(99, 102, 241, 0.12),
       0 12px 48px rgba(34, 211, 238, 0.08);
@@ -287,7 +438,29 @@
   .showcase-card:hover {
     border-color: rgba(34, 211, 238, 0.35);
     box-shadow: 0 8px 28px rgba(34, 211, 238, 0.12);
-    transform: translateY(-3px);
+    transform: translateY(-5px);
+  }
+
+  .showcase-card {
+    animation: card-rise 600ms backwards;
+  }
+
+  .showcase-card:nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .showcase-card:nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  .showcase-card:nth-child(4) {
+    animation-delay: 240ms;
+  }
+
+  .showcase-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.25rem;
   }
 
   .showcase-view-all {
@@ -295,21 +468,21 @@
     align-items: center;
     justify-content: center;
     border-radius: 9999px;
-    border: 1px solid rgba(34, 211, 238, 0.5);
-    background: rgba(11, 13, 18, 0.92);
-    padding: 0.625rem 1.75rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #f0f4f8;
-    box-shadow: 0 0 24px rgba(34, 211, 238, 0.25);
-    transition: transform 150ms ease, box-shadow 200ms ease;
+    gap: 0.5rem;
+    border: 1px solid rgba(34, 211, 238, 0.34);
+    background: rgba(11, 13, 18, 0.7);
+    padding: 0.65rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #c4d0df;
+    transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 200ms ease;
   }
 
   .showcase-view-all:hover {
-    transform: scale(1.04);
-    box-shadow: 0 0 32px rgba(99, 102, 241, 0.35);
+    transform: translateY(-2px);
+    border-color: rgba(34, 211, 238, 0.65);
+    color: #f0f4f8;
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.12);
   }
 
   .showcase-coupon {
@@ -328,6 +501,42 @@
   .showcase-coupon:hover {
     border-color: rgba(34, 211, 238, 0.55);
     box-shadow: 0 0 20px rgba(34, 211, 238, 0.15);
+  }
+
+  .showcase-coupon span {
+    margin-left: 0.45rem;
+    color: #22d3ee;
+  }
+
+  .product-detail-page {
+    animation-duration: 400ms;
+  }
+
+  .product-detail-image {
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(34, 211, 238, 0.08), transparent 68%),
+      rgba(18, 21, 28, 0.72);
+  }
+
+  .product-detail-image-inner {
+    background-image:
+      radial-gradient(ellipse at 50% 45%, rgba(34, 211, 238, 0.08), transparent 65%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 55%);
+  }
+
+  .product-detail-image-content {
+    transition: transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .product-detail-image:hover .product-detail-image-content {
+    transform: scale(1.025);
+  }
+
+  .product-buy-panel {
+    border-color: rgba(34, 211, 238, 0.16);
+    background:
+      radial-gradient(ellipse 100% 100% at 100% 0%, rgba(34, 211, 238, 0.08), transparent 70%),
+      rgba(18, 21, 28, 0.72);
   }
 
   .category-cloud {
@@ -412,6 +621,26 @@
   .category-toggle-less:hover {
     background: #fff;
   }
+
+  .product-grid > .card {
+    animation: card-rise 450ms backwards;
+  }
+
+  .product-grid > .card:nth-child(2) { animation-delay: 45ms; }
+  .product-grid > .card:nth-child(3) { animation-delay: 90ms; }
+  .product-grid > .card:nth-child(4) { animation-delay: 135ms; }
+  .product-grid > .card:nth-child(5) { animation-delay: 180ms; }
+  .product-grid > .card:nth-child(6) { animation-delay: 225ms; }
+  .product-grid > .card:nth-child(7) { animation-delay: 270ms; }
+  .product-grid > .card:nth-child(8) { animation-delay: 315ms; }
+
+  .accordion-row {
+    animation: card-rise 400ms backwards;
+  }
+
+  .accordion-row:nth-child(2) { animation-delay: 45ms; }
+  .accordion-row:nth-child(3) { animation-delay: 90ms; }
+  .accordion-row:nth-child(4) { animation-delay: 135ms; }
 }
 
 @layer utilities {
@@ -438,10 +667,44 @@
   }
 }
 
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-orbit {
+  from {
+    transform: translate3d(-1.5rem, 0, 0) scale(0.92);
+  }
+  to {
+    transform: translate3d(1.5rem, 1rem, 0) scale(1.08);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
-  .card-hover:hover {
+  .card-hover:hover,
+  .showcase-hero::before,
+  .showcase-card,
+  .product-grid > .card,
+  .accordion-row {
     animation: none;
     transform: none;
+  }
+
+  .card-hover,
+  .product-image-frame img,
+  .showcase-view-all {
+    transition: none;
+  }
+
+  .product-detail-image-content {
+    transition: none;
   }
 }

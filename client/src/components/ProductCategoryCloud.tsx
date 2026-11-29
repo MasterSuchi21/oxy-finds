@@ -25,7 +25,7 @@ export function ProductCategoryCloud({
   const hasMore = categories.length > COLLAPSED_COUNT;
 
   return (
-    <section className="category-cloud" aria-labelledby="products-categories-heading">
+    <section className="category-cloud animate-fade-up" aria-labelledby="products-categories-heading">
       <h2 id="products-categories-heading" className="category-cloud-title">
         Products
       </h2>

@@ -8,7 +8,7 @@ export function VideoTutorialPage() {
         description="Follow this Kakobuy video tutorial to learn how to browse products and place an order step by step."
         path="/how-to-use-kakobuy"
       />
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <section className="video-tutorial-page animate-fade-up mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">
             Kakobuy Video Tutorial

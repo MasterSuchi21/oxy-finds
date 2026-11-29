@@ -37,7 +37,7 @@ export function FiltersSidebar({
   }, [data, q]);
 
   return (
-    <aside className="card h-fit lg:sticky lg:top-20">
+    <aside className="card card-glow h-fit lg:sticky lg:top-20">
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <h2 className="text-sm font-semibold text-frost">Filters</h2>
         <button

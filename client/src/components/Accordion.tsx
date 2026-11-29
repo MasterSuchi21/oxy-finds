@@ -56,7 +56,7 @@ function AccordionRow({ item, isOpen, onToggle, idPrefix, headingLevel }: Accord
   return (
     <div
       id={item.id}
-      className={`card scroll-mt-24 overflow-hidden transition-colors ${
+      className={`accordion-row card card-hover scroll-mt-24 overflow-hidden transition-colors ${
         isOpen ? 'border-line' : ''
       }`}
     >

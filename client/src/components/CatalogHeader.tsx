@@ -134,7 +134,7 @@ export function CatalogHeader({
   const to = shown > 0 ? from + shown - 1 : 0;
 
   return (
-    <section className="card p-5 sm:p-6" aria-labelledby={`${searchId}-title`}>
+    <section className="card card-glow catalog-header p-5 sm:p-6" aria-labelledby={`${searchId}-title`}>
       <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0">
           <p className="eyebrow">{eyebrow}</p>

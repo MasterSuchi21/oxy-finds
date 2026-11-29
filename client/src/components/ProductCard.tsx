@@ -15,7 +15,7 @@ export function ProductCard({
   return (
     <article className="group card card-hover flex flex-col overflow-hidden">
       <Link to={productHref(product.slug)} className="block p-3 pb-0">
-        <div className="relative aspect-square overflow-hidden rounded-lg bg-raised">
+        <div className="product-image-frame relative aspect-square overflow-hidden rounded-lg bg-raised">
           {product.image ? (
             <img
               src={product.image}

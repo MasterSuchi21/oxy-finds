@@ -116,7 +116,7 @@ export function FAQPage() {
   const allVisibleOpen = filteredIds.length > 0 && filteredIds.every((id) => openIds.has(id));
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 pb-16 sm:px-6">
+    <div className="faq-page animate-fade-up mx-auto max-w-3xl px-4 py-10 pb-16 sm:px-6">
       <Seo
         title="Marketplace Shopping FAQ | Oxy Finds"
         description="Answers about Oxy Finds, buying from Weidian, Taobao, and 1688, shopping agents, shipping, sizing, and product listings."

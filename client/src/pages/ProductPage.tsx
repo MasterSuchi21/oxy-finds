@@ -102,7 +102,7 @@ export function ProductPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div className="product-detail-page animate-fade-up mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <Seo
         title={`${product.title} | Oxy Finds`}
         description={description}
@@ -118,8 +118,8 @@ export function ProductPage() {
 
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
         <div className="space-y-3">
-          <div className="card p-3">
-            <div className="aspect-square overflow-hidden rounded-lg bg-raised">
+          <div className="card card-glow product-detail-image p-3">
+            <div className="product-detail-image-inner aspect-square overflow-hidden rounded-lg bg-raised">
               {shown ? (
                 <img
                   src={shown}
@@ -128,7 +128,7 @@ export function ProductPage() {
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="h-full w-full bg-white object-contain p-3"
+                  className="product-detail-image-content h-full w-full bg-white object-contain p-3"
                 />
               ) : (
                 <div className="grid h-full place-items-center text-sm text-subtle">No image</div>
@@ -197,7 +197,7 @@ export function ProductPage() {
             </p>
           </div>
 
-          <div className="card space-y-3 p-4">
+          <div className="product-buy-panel card card-glow space-y-3 p-4">
             <a
               href={goHref(product.slug)}
               target="_blank"

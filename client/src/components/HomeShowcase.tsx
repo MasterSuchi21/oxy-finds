@@ -20,44 +20,53 @@ export function HomeShowcase() {
   return (
     <section className="showcase-shell animate-fade-up text-center">
       <div className="mx-auto max-w-6xl">
-        <div>
-          <p className="font-display text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl">
-            <span className="text-brand-gradient">OXYFINDS</span>
-          </p>
-          <p className="mt-4 font-display text-lg font-bold tracking-wide text-frost sm:text-xl">
-            CODE: {promo} <span className="text-brand">25$ OFF</span>
-          </p>
-          <h1 className="mt-6 font-display text-2xl font-bold text-frost sm:text-3xl">
-            Find your next pick
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-mist sm:text-base">
-            Browse curated finds and shop through Kakobuy.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <Link to="/spreadsheet?sort=newest" className="btn-primary no-underline">
-              Browse all products
-            </Link>
-            <Link to="/how-to" className="btn-secondary no-underline">
-              How to order
-            </Link>
-            <Link to="/how-to-use-kakobuy" className="btn-secondary no-underline">
-              Video tutorial
-            </Link>
+        <div className="showcase-hero">
+          <div className="showcase-hero-content">
+            <p className="showcase-kicker">
+              <span className="showcase-kicker-dot" aria-hidden />
+              Curated finds for your next rotation
+            </p>
+            <h1 className="showcase-title">
+              Find your next <span className="text-brand-gradient">pick.</span>
+            </h1>
+            <p className="showcase-description">
+              Discover standout pieces and shop them through Kakobuy.
+            </p>
+            <div className="showcase-promo">
+              <span className="showcase-promo-label">Your Kakobuy code</span>
+              <span className="showcase-promo-code">{promo}</span>
+              <span className="showcase-promo-off">25$ OFF</span>
+            </div>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Link to="/spreadsheet?sort=newest" className="btn-primary no-underline">
+                Browse all products <span aria-hidden>→</span>
+              </Link>
+              <Link to="/how-to" className="btn-secondary no-underline">
+                How to order
+              </Link>
+              <Link to="/how-to-use-kakobuy" className="btn-secondary no-underline">
+                Video tutorial
+              </Link>
+            </div>
+            <a
+              href={signupUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="showcase-coupon mt-5 inline-flex no-underline"
+            >
+              Sign up for 525$ coupons <span aria-hidden>↗</span>
+            </a>
           </div>
-          <a
-            href={signupUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="showcase-coupon mt-6 inline-block no-underline"
-          >
-            Sign up for 525$ coupons
-          </a>
         </div>
       </div>
 
-      <p className="mt-12 font-display text-xl font-bold uppercase tracking-wide text-brand-gradient sm:text-2xl">
-        Level up your rep game here
-      </p>
+      <div className="showcase-section-heading">
+        <p className="eyebrow">The Oxy Finds edit</p>
+        <h2 className="mt-2 font-display text-xl font-bold uppercase tracking-wide text-frost sm:text-2xl">
+          Level up your <span className="text-brand-gradient">rep game</span>
+        </h2>
+        <p className="mt-2 text-sm text-mist">A few standout finds from the catalog.</p>
+      </div>
 
       <div className="showcase-frame relative mx-auto mt-8 max-w-5xl px-2 sm:px-4">
         <div className="showcase-inner flex gap-3 overflow-x-auto pb-2 pt-4 sm:gap-4 sm:justify-center sm:overflow-visible">
@@ -73,9 +82,9 @@ export function HomeShowcase() {
           ))}
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-center">
-          <Link to="/spreadsheet" className="showcase-view-all pointer-events-auto no-underline">
-            View all
+        <div className="showcase-footer">
+          <Link to="/spreadsheet" className="showcase-view-all no-underline">
+            Explore all products <span aria-hidden>→</span>
           </Link>
         </div>
       </div>
