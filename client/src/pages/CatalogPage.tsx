@@ -37,6 +37,8 @@ export function CatalogPage() {
     [searchParams],
   );
 
+  const isHome = location.pathname === '/' && searchParams.toString() === '';
+
   const query = buildProductsQuery({
     q: searchParams.get('q') ?? undefined,
     brand: applied.brand ?? undefined,
@@ -49,14 +51,18 @@ export function CatalogPage() {
     limit: String(PAGE_LIMIT),
   });
 
-  const url = `/api/products?${query}`;
-  const { data, loading, error, reload } = useApi<ProductsResponse>(url, [query]);
+  // Home only renders the 4-card shelf. Skip the 24-item catalog request so it
+  // doesn't compete with those first images.
+  const url = isHome ? null : `/api/products?${query}`;
+  const { data, loading, error, reload } = useApi<ProductsResponse>(url, [query, isHome]);
+  // The hook's loading flag updates in an effect, so the first paint after
+  // leaving home would otherwise flash "Showing 0 of 0".
+  const busy = loading || (url !== null && data == null && !error);
 
   const page = Math.max(1, Number(searchParams.get('page') ?? '1') || 1);
   const sort = (searchParams.get('sort') as SortKey | null) ?? 'newest';
   const q = searchParams.get('q') ?? '';
   const isFeatured = searchParams.get('featured') === 'true';
-  const isHome = location.pathname === '/' && searchParams.toString() === '';
   const hasFilters =
     Boolean(q) ||
     Boolean(applied.brand) ||
@@ -168,7 +174,7 @@ export function CatalogPage() {
               pages: data?.pages ?? 1,
               limit: data?.limit ?? PAGE_LIMIT,
               shown: data?.items.length ?? 0,
-              loading,
+              loading: busy,
               error,
             }}
             searchInput={searchInput}
@@ -211,7 +217,7 @@ export function CatalogPage() {
           <div className="mb-4 flex min-h-[36px] flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-mist" aria-live="polite">
               {(isHome || isProductsBrowse) &&
-                (loading ? (
+                (busy ? (
                   <span className="inline-block h-3 w-28 animate-pulse rounded bg-line" aria-hidden />
                 ) : error ? (
                   <span className="text-warn">Error loading products</span>
@@ -238,11 +244,7 @@ export function CatalogPage() {
                   type="button"
                   onClick={() => updateParams({ sort: key, page: null })}
                   aria-pressed={sort === key}
-                  className={`rounded-md border px-2.5 py-1 text-xs transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link ${
-                    sort === key
-                      ? 'border-brand/40 bg-brand/10 font-medium text-brand'
-                      : 'border-line text-mist hover:border-brand/20 hover:bg-raised hover:text-frost'
-                  }`}
+                  className={`sort-pill ${sort === key ? 'sort-pill-active' : ''}`}
                 >
                   {SORT_LABELS[key]}
                 </button>
@@ -250,7 +252,8 @@ export function CatalogPage() {
             </div>
           </div>
 
-          {loading && <ProductGridSkeleton />}
+          <div className="showcase-frame">
+          {busy && <ProductGridSkeleton />}
 
           {error && (
             <div className="card p-8 text-center">
@@ -262,10 +265,10 @@ export function CatalogPage() {
             </div>
           )}
 
-          {!loading && !error && data && (
+          {!busy && !error && data && (
             <>
               {data.items.length === 0 ? (
-                <div className="card p-10 text-center">
+                <div className="p-10 text-center">
                   <p className="text-sm font-medium text-frost">No matches</p>
                   <p className="mt-1 text-sm text-mist">
                     {q
@@ -280,18 +283,14 @@ export function CatalogPage() {
               ) : (
                 <>
                   <div
-                    className={`product-grid grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+                    className={`product-grid grid grid-cols-2 gap-3 sm:gap-4 ${
                       isProductsBrowse ? 'lg:grid-cols-3 xl:grid-cols-4' : 'xl:grid-cols-3'
                     }`}
                     role="list"
                     aria-label="Product results"
                   >
                     {data.items.map((p, index) => (
-                      <ProductCard
-                        key={p._id}
-                        product={p}
-                        priority={!isHome && index === 0}
-                      />
+                      <ProductCard key={p._id} product={p} priority={index < 4} />
                     ))}
                   </div>
 
@@ -328,6 +327,7 @@ export function CatalogPage() {
               )}
             </>
           )}
+          </div>
         </div>
       </div>
         </>

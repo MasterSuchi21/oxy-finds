@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import type { Product } from '../lib/api';
 import { formatPrice } from '../lib/api';
 import { goHref, productHref } from '../lib/links';
+import { ProductImage } from './ProductImage';
 
 export function ShowcaseProductCard({
   product,
@@ -13,20 +14,8 @@ export function ShowcaseProductCard({
   return (
     <article className="showcase-card group flex min-w-[200px] max-w-[220px] flex-1 flex-col sm:min-w-[220px]">
       <Link to={productHref(product.slug)} className="block p-3">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-raised/80">
-          {product.image ? (
-            <img
-              src={product.image}
-              alt={product.title}
-              referrerPolicy="no-referrer"
-              loading={priority ? 'eager' : 'lazy'}
-              fetchPriority={priority ? 'high' : 'low'}
-              decoding="async"
-              className="h-full w-full object-contain p-2 transition duration-300 group-hover:scale-[1.03]"
-            />
-          ) : (
-            <div className="grid h-full place-items-center text-xs text-subtle">No image</div>
-          )}
+        <div className="product-image-frame relative aspect-[4/5] overflow-hidden rounded-lg">
+          <ProductImage src={product.image} alt={product.title} priority={priority} />
         </div>
       </Link>
       <div className="flex flex-1 flex-col gap-2 px-3 pb-3">

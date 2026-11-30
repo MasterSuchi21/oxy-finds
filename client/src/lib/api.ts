@@ -97,3 +97,11 @@ export function buildProductsQuery(params: Record<string, string | undefined | n
   }
   return qs.toString();
 }
+
+/** Home shelf. One small request — the page used to wait on a second unused list. */
+export const HOME_PICKS_URL = '/api/products?sort=newest&limit=4';
+
+/** Default products-page query. Kept identical to CatalogPage's empty-filter URL so prefetch hits. */
+export const CATALOG_LIST_URL = '/api/products?sort=newest&limit=24';
+
+export const FACETS_URL = '/api/products/facets';

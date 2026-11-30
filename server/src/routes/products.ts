@@ -1,8 +1,28 @@
-import { Router } from 'express';
+import { Router, type Response } from 'express';
 import { Product } from '../models/Product.js';
 import { config } from '../config.js';
 import { buildAffiliateUrl } from '../lib/affiliate.js';
 export const productsRouter = Router();
+
+const HOT_TTL_MS = 30_000;
+const hotCache = new Map<string, { expires: number; body: unknown }>();
+
+function readHot(key: string): unknown | undefined {
+  const hit = hotCache.get(key);
+  if (!hit) return undefined;
+  if (hit.expires <= Date.now()) {
+    hotCache.delete(key);
+    return undefined;
+  }
+  return hit.body;
+}
+
+function sendCached(res: Response, key: string, body: unknown) {
+  if (hotCache.size > 50) hotCache.clear();
+  hotCache.set(key, { expires: Date.now() + HOT_TTL_MS, body });
+  res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=120');
+  res.json(body);
+}
 
 const MAX_LIMIT = 60;
 const UNAVAILABLE_IMAGE_URL = /^https?:\/\/(?:www\.)?repgalaxy\.com\//i;
@@ -11,8 +31,8 @@ function isUnavailableImage(url: string): boolean {
   return UNAVAILABLE_IMAGE_URL.test(url);
 }
 
-function sanitizeProductImages<T extends { image: string | null; images: string[] }>(product: T): T {
-  const images = product.images.filter((url) => !isUnavailableImage(url));
+function sanitizeProductImages<T extends { image: string | null; images?: string[] }>(product: T): T {
+  const images = (product.images ?? []).filter((url) => !isUnavailableImage(url));
   const image =
     product.image && !isUnavailableImage(product.image) ? product.image : images[0] ?? null;
 
@@ -39,6 +59,14 @@ const SORTS: Record<string, Record<string, 1 | -1>> = {
  */
 productsRouter.get('/', async (req, res, next) => {
   try {
+    const cacheKey = req.originalUrl;
+    const cached = readHot(cacheKey);
+    if (cached) {
+      res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=120');
+      res.json(cached);
+      return;
+    }
+
     const { page, limit, skip } = parsePaging(req.query);
     const filter: Record<string, unknown> = {};
 
@@ -72,12 +100,36 @@ productsRouter.get('/', async (req, res, next) => {
     const sort = SORTS[sortKey] ?? SORTS.newest;
 
     const [items, total] = await Promise.all([
-      Product.find(filter).sort(sort).skip(skip).limit(limit).lean(),
+      Product.find(filter)
+        .select({
+          slug: 1,
+          title: 1,
+          price: 1,
+          brand: 1,
+          category: 1,
+          source: 1,
+          image: 1,
+          images: 1,
+          featured: 1,
+          itemUrl: 1,
+          itemId: 1,
+          clicks: 1,
+          createdAt: 1,
+          updatedAt: 1,
+        })
+        .sort(sort)
+        .skip(skip)
+        .limit(limit)
+        .lean(),
       Product.countDocuments(filter),
     ]);
 
-    res.json({
-      items: items.map(sanitizeProductImages),
+    sendCached(res, cacheKey, {
+      items: items.map((item) => {
+        const clean = sanitizeProductImages(item);
+        // Gallery URLs stay on the product page. The grid only needs the cover.
+        return { ...clean, images: [] };
+      }),
       page,
       limit,
       total,
@@ -93,8 +145,16 @@ productsRouter.get('/', async (req, res, next) => {
  * GET /api/products/facets
  * Brand + category lists and the price range, for the filter sidebar.
  */
-productsRouter.get('/facets', async (_req, res, next) => {
+productsRouter.get('/facets', async (req, res, next) => {
   try {
+    const cacheKey = req.originalUrl;
+    const cached = readHot(cacheKey);
+    if (cached) {
+      res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=120');
+      res.json(cached);
+      return;
+    }
+
     const [brands, categories, range] = await Promise.all([
       Product.aggregate([
         { $match: { brand: { $nin: [null, ''] } } },
@@ -115,7 +175,7 @@ productsRouter.get('/facets', async (_req, res, next) => {
       ]),
     ]);
 
-    res.json({
+    sendCached(res, cacheKey, {
       brands,
       categories,
       priceRange: range[0] ?? { min: 0, max: 0 },

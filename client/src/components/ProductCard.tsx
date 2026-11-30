@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
 import type { Product } from '../lib/api';
 import { formatPrice } from '../lib/api';
-import { productHref, goHref } from '../lib/links';
-
-const SOURCE_LABEL: Record<string, string> = { WD: 'Weidian', TB: 'Taobao', '1688': '1688' };
+import { goHref, productHref } from '../lib/links';
+import { ProductImage } from './ProductImage';
 
 export function ProductCard({
   product,
@@ -13,27 +12,10 @@ export function ProductCard({
   priority?: boolean;
 }) {
   return (
-    <article className="group card card-hover flex flex-col overflow-hidden">
-      <Link to={productHref(product.slug)} className="block p-3 pb-0">
-        <div className="product-image-frame relative aspect-square overflow-hidden rounded-lg bg-raised">
-          {product.image ? (
-            <img
-              src={product.image}
-              alt={product.title}
-              referrerPolicy="no-referrer"
-              loading={priority ? 'eager' : 'lazy'}
-              fetchPriority={priority ? 'high' : 'low'}
-              decoding="async"
-              className="h-full w-full object-contain p-3 transition duration-200 group-hover:scale-[1.02]"
-            />
-          ) : (
-            <div className="grid h-full place-items-center text-xs text-subtle">No image</div>
-          )}
-          {product.source && (
-            <span className="absolute left-2 top-2 rounded bg-void/90 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-mist">
-              {SOURCE_LABEL[product.source] ?? product.source}
-            </span>
-          )}
+    <article className="showcase-card group flex h-full flex-col">
+      <Link to={productHref(product.slug)} className="block p-3">
+        <div className="product-image-frame relative aspect-[4/5] overflow-hidden rounded-lg">
+          <ProductImage src={product.image} alt={product.title} priority={priority} />
           {product.featured && (
             <span className="absolute right-2 top-2 rounded-md bg-brand-gradient px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-void">
               Featured
@@ -41,47 +23,28 @@ export function ProductCard({
           )}
         </div>
       </Link>
-
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <div className="flex flex-wrap gap-1.5">
-          {product.brand && (
-            <span className="rounded bg-raised px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-mist">
-              {product.brand}
-            </span>
-          )}
-          {product.category && (
-            <span className="rounded border border-line px-2 py-0.5 text-[10px] uppercase tracking-wide text-subtle">
-              {product.category}
-            </span>
-          )}
-        </div>
-
+      <div className="flex flex-1 flex-col gap-2 px-3 pb-3">
         <Link to={productHref(product.slug)} className="no-underline">
           <h3 className="line-clamp-2 text-sm font-medium leading-snug text-frost transition group-hover:text-brand">
             {product.title}
           </h3>
         </Link>
-
-        <div className="mt-auto flex items-center justify-between gap-2 pt-1">
-          <p className="text-base font-semibold tabular-nums text-frost">{formatPrice(product.price)}</p>
+        <p className="text-base font-semibold tabular-nums text-brand">{formatPrice(product.price)}</p>
+        <div className="mt-auto flex flex-col gap-1.5">
           <a
             href={goHref(product.slug)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-icon h-8 w-8 shrink-0"
-            aria-label={`Open ${product.title} on Kakobuy`}
-            title="Buy via Kakobuy"
+            className="btn-primary w-full py-2 text-xs no-underline"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path
-                d="M7 17L17 7M17 7H9m8 0v8"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            Buy on Kakobuy
           </a>
+          <Link
+            to={productHref(product.slug)}
+            className="btn-secondary w-full py-2 text-center text-xs no-underline"
+          >
+            View details
+          </Link>
         </div>
       </div>
     </article>
@@ -90,12 +53,13 @@ export function ProductCard({
 
 export function ProductGridSkeleton() {
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-      {Array.from({ length: 6 }).map((_, i) => (
-        <div key={i} className="card p-3" aria-hidden>
-          <div className="aspect-square animate-pulse rounded-lg bg-line" />
-          <div className="mt-3 h-4 w-3/4 animate-pulse rounded bg-line" />
-          <div className="mt-2 h-4 w-1/2 animate-pulse rounded bg-line/60" />
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
+      {Array.from({ length: 8 }).map((_, i) => (
+        <div key={i} className="showcase-card min-h-[320px] animate-pulse" aria-hidden>
+          <div className="m-3 aspect-[4/5] rounded-lg bg-white/5" />
+          <div className="mx-3 h-3 w-3/4 rounded bg-white/10" />
+          <div className="mx-3 mt-3 h-8 rounded-md bg-white/10" />
+          <div className="mx-3 mb-3 mt-2 h-8 rounded-md bg-white/5" />
         </div>
       ))}
     </div>

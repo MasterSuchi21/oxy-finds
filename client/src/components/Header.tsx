@@ -1,4 +1,4 @@
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Logo } from './Logo';
 
 const NAV: Array<{
@@ -45,13 +45,14 @@ export function Header() {
           {NAV.map((item) => {
             const active = item.match(location);
             return (
-              <NavLink
+              <Link
                 key={item.label}
                 to={item.to}
+                aria-current={active ? 'page' : undefined}
                 className={`nav-link ${active ? 'nav-link-active' : ''}`}
               >
                 {item.label}
-              </NavLink>
+              </Link>
             );
           })}
         </nav>
@@ -70,13 +71,14 @@ export function Header() {
 
       <nav className="flex items-center gap-0.5 overflow-x-auto px-4 pb-2.5 lg:hidden">
         {NAV.map((item) => (
-          <NavLink
+          <Link
             key={item.label}
             to={item.to}
+            aria-current={item.match(location) ? 'page' : undefined}
             className={`nav-link shrink-0 text-xs ${item.match(location) ? 'nav-link-active' : ''}`}
           >
             {item.label}
-          </NavLink>
+          </Link>
         ))}
       </nav>
     </header>
