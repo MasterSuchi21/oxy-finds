@@ -2,6 +2,7 @@ import { Router, type Response } from 'express';
 import { Product } from '../models/Product.js';
 import { config } from '../config.js';
 import { buildAffiliateUrl } from '../lib/affiliate.js';
+import { pickHomeShelf } from '../lib/shelf.js';
 export const productsRouter = Router();
 
 const HOT_TTL_MS = 30_000;
@@ -59,6 +60,30 @@ const SORTS: Record<string, Record<string, 1 | -1>> = {
  */
 productsRouter.get('/', async (req, res, next) => {
   try {
+    if (req.query.shelf === 'home') {
+      const cacheKey = 'shelf:home';
+      const cached = readHot(cacheKey);
+      if (cached) {
+        res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=120');
+        res.json(cached);
+        return;
+      }
+
+      const picks = await pickHomeShelf();
+      sendCached(res, cacheKey, {
+        items: picks.map((item) => {
+          const clean = sanitizeProductImages(item);
+          return { ...clean, images: [] };
+        }),
+        page: 1,
+        limit: picks.length,
+        total: picks.length,
+        pages: 1,
+        hasMore: false,
+      });
+      return;
+    }
+
     const cacheKey = req.originalUrl;
     const cached = readHot(cacheKey);
     if (cached) {
